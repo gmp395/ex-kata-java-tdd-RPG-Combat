@@ -1,10 +1,12 @@
 package com.factoriaf5.kata;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class CharacterTest {
 
@@ -34,5 +36,16 @@ public class CharacterTest {
         attacker.dealDamage(target, 300);
 
         assertEquals(700, target.getHealth());
+    }
+
+        @Test
+    public void damageExceedingHealthKillsTheCharacterAtZeroHealth() {
+        Character attacker = new Character();
+        Character target = new Character();
+
+        attacker.dealDamage(target, 1500);
+
+        assertEquals(0, target.getHealth());
+        assertFalse(target.isAlive());
     }
 }
