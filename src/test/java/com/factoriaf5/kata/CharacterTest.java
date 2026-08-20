@@ -25,4 +25,14 @@ public class CharacterTest {
         Character character = new Character();
         assertTrue(character.isAlive());
     }
+
+        @Test
+    public void dealingDamageReducesTargetHealth() {
+        Character attacker = new Character();
+        Character target = new Character();
+
+        attacker.dealDamage(target, 300);
+
+        assertEquals(700, target.getHealth());
+    }
 }
