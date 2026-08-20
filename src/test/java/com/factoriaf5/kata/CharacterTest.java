@@ -48,39 +48,36 @@ public class CharacterTest {
         assertFalse(target.isAlive());
     }
 
-        @Test
+           @Test
     public void healingIncreasesTargetHealth() {
-        Character healer = new Character();
-        Character target = new Character();
+        Character character = new Character();
         Character attacker = new Character();
 
-        attacker.dealDamage(target, 300);
-        healer.heal(target, 200);
+        attacker.dealDamage(character, 300);
+        character.heal(character, 200);
 
-        assertEquals(900, target.getHealth());
+        assertEquals(900, character.getHealth());
     }
 
-        @Test
+           @Test
     public void healingDoesNotExceedMaxHealth() {
-        Character healer = new Character();
-        Character target = new Character();
+        Character character = new Character();
 
-        healer.heal(target, 500);
+        character.heal(character, 500);
 
-        assertEquals(1000, target.getHealth());
+        assertEquals(1000, character.getHealth());
     }
 
-        @Test
+            @Test
     public void deadCharactersCannotBeHealed() {
         Character attacker = new Character();
-        Character healer = new Character();
-        Character target = new Character();
+        Character character = new Character();
 
-        attacker.dealDamage(target, 1500); // el objetivo muere, Health = 0
-        healer.heal(target, 200);
+        attacker.dealDamage(character, 1500); // el personaje muere, Health = 0
+        character.heal(character, 200);
 
-        assertEquals(0, target.getHealth());
-        assertFalse(target.isAlive());
+        assertEquals(0, character.getHealth());
+        assertFalse(character.isAlive());
     }
 
         @Test
@@ -90,5 +87,17 @@ public class CharacterTest {
         character.dealDamage(character, 300);
 
         assertEquals(1000, character.getHealth());
+    }
+
+        @Test
+    public void aCharacterCanOnlyHealItself() {
+        Character attacker = new Character();
+        Character healer = new Character();
+        Character target = new Character();
+
+        attacker.dealDamage(target, 300);
+        healer.heal(target, 200);
+
+        assertEquals(700, target.getHealth());
     }
 }
