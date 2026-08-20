@@ -82,4 +82,13 @@ public class CharacterTest {
         assertEquals(0, target.getHealth());
         assertFalse(target.isAlive());
     }
+
+        @Test
+    public void aCharacterCannotDealDamageToItself() {
+        Character character = new Character();
+
+        character.dealDamage(character, 300);
+
+        assertEquals(1000, character.getHealth());
+    }
 }
