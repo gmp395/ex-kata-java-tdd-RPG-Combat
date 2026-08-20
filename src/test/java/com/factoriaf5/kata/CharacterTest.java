@@ -5,8 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+
 
 public class CharacterTest {
 
@@ -44,6 +43,41 @@ public class CharacterTest {
         Character target = new Character();
 
         attacker.dealDamage(target, 1500);
+
+        assertEquals(0, target.getHealth());
+        assertFalse(target.isAlive());
+    }
+
+        @Test
+    public void healingIncreasesTargetHealth() {
+        Character healer = new Character();
+        Character target = new Character();
+        Character attacker = new Character();
+
+        attacker.dealDamage(target, 300);
+        healer.heal(target, 200);
+
+        assertEquals(900, target.getHealth());
+    }
+
+        @Test
+    public void healingDoesNotExceedMaxHealth() {
+        Character healer = new Character();
+        Character target = new Character();
+
+        healer.heal(target, 500);
+
+        assertEquals(1000, target.getHealth());
+    }
+
+        @Test
+    public void deadCharactersCannotBeHealed() {
+        Character attacker = new Character();
+        Character healer = new Character();
+        Character target = new Character();
+
+        attacker.dealDamage(target, 1500); // el objetivo muere, Health = 0
+        healer.heal(target, 200);
 
         assertEquals(0, target.getHealth());
         assertFalse(target.isAlive());

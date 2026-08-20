@@ -18,12 +18,22 @@ public class Character {
         return alive;
     }
 
-        public void dealDamage(Character target, int damage) {
+    public void dealDamage(Character target, int damage) {
         target.health -= damage;
         if (target.health <= 0) {
             target.health = 0;
             target.alive = false;
         }
     }
-       
+
+    public void heal(Character target, int amount) {
+        if (!target.alive) {
+            return;
+        }
+        target.health += amount;
+        if (target.health > 1000) {
+            target.health = 1000;
+        }
+    }
+
 }
