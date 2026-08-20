@@ -100,4 +100,24 @@ public class CharacterTest {
 
         assertEquals(700, target.getHealth());
     }
+    @Test
+    public void damageIsReducedBy50PercentWhenTargetIsAtLeast5LevelsAbove() {
+        Character attacker = new Character(1);
+        Character target = new Character(6);
+
+        attacker.dealDamage(target, 300);
+
+        assertEquals(850, target.getHealth());
+    }
+
+        @Test
+    public void damageIsIncreasedBy50PercentWhenAttackerIsAtLeast5LevelsAbove() {
+        Character attacker = new Character(6);
+        Character target = new Character(1);
+
+        attacker.dealDamage(target, 300);
+
+        assertEquals(550, target.getHealth());
+    }
+
 }

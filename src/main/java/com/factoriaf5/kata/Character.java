@@ -6,6 +6,13 @@ public class Character {
     private int level = 1;
     private boolean alive = true;
 
+    public Character() {
+    }
+
+    public Character(int level) {
+        this.level = level;
+    }
+
     public int getHealth() {
         return health;
     }
@@ -22,14 +29,20 @@ public class Character {
         if (this == target) {
             return;
         }
-        target.health -= damage;
+        int finalDamage = damage;
+        if (target.level - this.level >= 5) {
+            finalDamage = (int) (damage * 0.5);
+        } else if (this.level - target.level >= 5) {
+            finalDamage = (int) (damage * 1.5);
+        }
+        target.health -= finalDamage;
         if (target.health <= 0) {
             target.health = 0;
             target.alive = false;
         }
     }
 
-        public void heal(Character target, int amount) {
+    public void heal(Character target, int amount) {
         if (this != target) {
             return;
         }
