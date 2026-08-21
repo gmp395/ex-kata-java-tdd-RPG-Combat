@@ -1,13 +1,17 @@
 package com.factoriaf5.kata;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class Character {
 
     private int health = 1000;
     private int level = 1;
     private boolean alive = true;
     private int maxRange = 2;
+    private Set<String> factions = new HashSet<>();
 
-        public Character() {
+    public Character() {
     }
 
     public Character(int level) {
@@ -31,7 +35,7 @@ public class Character {
         return alive;
     }
 
-        public void dealDamage(Character target, int damage) {
+    public void dealDamage(Character target, int damage) {
         dealDamage(target, damage, 0);
     }
 
@@ -71,6 +75,18 @@ public class Character {
         if (target.health > 1000) {
             target.health = 1000;
         }
+    }
+
+    public boolean isInFaction(String faction) {
+        return factions.contains(faction);
+    }
+
+    public void join(String faction) {
+        factions.add(faction);
+    }
+
+    public void leave(String faction) {
+        factions.remove(faction);
     }
 
 }

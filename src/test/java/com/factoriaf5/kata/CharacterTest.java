@@ -150,4 +150,30 @@ public class CharacterTest {
         assertEquals(700, target.getHealth());
     }
 
+        @Test
+    public void aNewCharacterBelongsToNoFaction() {
+        Character character = new Character();
+
+        assertFalse(character.isInFaction("Orcs"));
+    }
+
+        @Test
+    public void aCharacterCanJoinAFaction() {
+        Character character = new Character();
+
+        character.join("Orcs");
+
+        assertTrue(character.isInFaction("Orcs"));
+    }
+
+    @Test
+    public void aCharacterCanLeaveAFaction() {
+        Character character = new Character();
+        character.join("Orcs");
+
+        character.leave("Orcs");
+
+        assertFalse(character.isInFaction("Orcs"));
+    }
+
 }
