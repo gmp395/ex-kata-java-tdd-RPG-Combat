@@ -188,4 +188,18 @@ public class CharacterTest {
         assertEquals(1000, target.getHealth());
     }
 
+        @Test
+    public void alliesCanHealEachOther() {
+        Character healer = new Character();
+        Character attacker = new Character();
+        Character target = new Character();
+        healer.join("Orcs");
+        target.join("Orcs");
+
+        attacker.dealDamage(target, 300);
+        healer.heal(target, 200);
+
+        assertEquals(900, target.getHealth());
+    }
+
 }

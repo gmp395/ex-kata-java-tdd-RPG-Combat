@@ -76,8 +76,8 @@ public class Character {
         return false;
     }
 
-    public void heal(Character target, int amount) {
-        if (this != target) {
+        public void heal(Character target, int amount) {
+        if (this != target && !isAllyOf(target)) {
             return;
         }
         if (!target.alive) {
