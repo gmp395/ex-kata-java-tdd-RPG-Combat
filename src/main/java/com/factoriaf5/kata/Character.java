@@ -39,8 +39,11 @@ public class Character {
         dealDamage(target, damage, 0);
     }
 
-    public void dealDamage(Character target, int damage, int distance) {
+        public void dealDamage(Character target, int damage, int distance) {
         if (this == target) {
+            return;
+        }
+        if (isAllyOf(target)) {
             return;
         }
         if (distance > this.maxRange) {
@@ -62,6 +65,15 @@ public class Character {
             return (int) (damage * 1.5);
         }
         return damage;
+    }
+
+        private boolean isAllyOf(Character other) {
+        for (String faction : this.factions) {
+            if (other.factions.contains(faction)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void heal(Character target, int amount) {

@@ -176,4 +176,16 @@ public class CharacterTest {
         assertFalse(character.isInFaction("Orcs"));
     }
 
+        @Test
+    public void alliesCannotDealDamageToEachOther() {
+        Character attacker = new Character();
+        Character target = new Character();
+        attacker.join("Orcs");
+        target.join("Orcs");
+
+        attacker.dealDamage(target, 300);
+
+        assertEquals(1000, target.getHealth());
+    }
+
 }
