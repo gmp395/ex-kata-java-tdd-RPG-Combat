@@ -130,4 +130,24 @@ public class CharacterTest {
         assertEquals(700, target.getHealth());
     }
 
+        @Test
+    public void aCharacterCannotDealDamageWhenOutOfRange() {
+        Character attacker = new Character();
+        Character target = new Character();
+
+        attacker.dealDamage(target, 300, 3);
+
+        assertEquals(1000, target.getHealth());
+    }
+
+        @Test
+    public void aRangedCharacterCanDealDamageAtLongDistance() {
+        Character attacker = new Character(1, 20);
+        Character target = new Character();
+
+        attacker.dealDamage(target, 300, 15);
+
+        assertEquals(700, target.getHealth());
+    }
+
 }
