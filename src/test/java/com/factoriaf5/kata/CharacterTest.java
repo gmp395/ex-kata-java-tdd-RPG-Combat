@@ -212,4 +212,14 @@ public class CharacterTest {
         assertTrue(tree.isDestroyed());
     }
 
+        @Test
+    public void aCharacterCanDamageAProp() {
+        Character attacker = new Character();
+        Prop tree = new Prop(2000);
+
+        attacker.dealDamage(tree, 300, 1);
+
+        assertEquals(1700, tree.getHealth());
+    }
+
 }

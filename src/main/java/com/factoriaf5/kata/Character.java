@@ -34,26 +34,28 @@ public class Character implements Damageable {
         return alive;
     }
 
-    public void dealDamage(Character target, int damage) {
+    public void dealDamage(Damageable target, int damage) {
         dealDamage(target, damage, 0);
     }
 
-        public void dealDamage(Character target, int damage, int distance) {
+        public void dealDamage(Damageable target, int damage, int distance) {
         if (this == target) {
             return;
         }
-        if (isAllyOf(target)) {
+        if (isProtectedAlly(target)) {
             return;
         }
         if (distance > this.maxRange) {
             return;
         }
-        int finalDamage = calculateDamage(target, damage);
-        target.health -= finalDamage;
-        if (target.health <= 0) {
-            target.health = 0;
-            target.alive = false;
-        }
+        int finalDamage = target instanceof Character
+                ? calculateDamage((Character) target, damage)
+                : damage;
+        target.takeDamage(finalDamage);
+    }
+
+    private boolean isProtectedAlly(Damageable target) {
+        return target instanceof Character && isAllyOf((Character) target);
     }
 
     private int calculateDamage(Character target, int damage) {
@@ -66,7 +68,7 @@ public class Character implements Damageable {
         return damage;
     }
 
-        private boolean isAllyOf(Character other) {
+    private boolean isAllyOf(Character other) {
         for (String faction : this.factions) {
             if (other.factions.contains(faction)) {
                 return true;
@@ -75,7 +77,7 @@ public class Character implements Damageable {
         return false;
     }
 
-        public void heal(Character target, int amount) {
+    public void heal(Character target, int amount) {
         if (this != target && !isAllyOf(target)) {
             return;
         }
@@ -96,7 +98,7 @@ public class Character implements Damageable {
         factions.add(faction);
     }
 
-        public void leave(String faction) {
+    public void leave(String faction) {
         factions.remove(faction);
     }
 
