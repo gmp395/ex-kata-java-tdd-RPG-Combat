@@ -120,4 +120,14 @@ public class CharacterTest {
         assertEquals(550, target.getHealth());
     }
 
+        @Test
+    public void aCharacterCanDealDamageWhenWithinRange() {
+        Character attacker = new Character();
+        Character target = new Character();
+
+        attacker.dealDamage(target, 300, 1);
+
+        assertEquals(700, target.getHealth());
+    }
+
 }
