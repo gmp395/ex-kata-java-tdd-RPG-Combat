@@ -3,8 +3,7 @@ package com.factoriaf5.kata;
 import java.util.HashSet;
 import java.util.Set;
 
-public class Character {
-
+public class Character implements Damageable {
     private int health = 1000;
     private int level = 1;
     private boolean alive = true;
@@ -97,8 +96,20 @@ public class Character {
         factions.add(faction);
     }
 
-    public void leave(String faction) {
+        public void leave(String faction) {
         factions.remove(faction);
+    }
+
+    public void takeDamage(int amount) {
+        this.health -= amount;
+        if (this.health <= 0) {
+            this.health = 0;
+            this.alive = false;
+        }
+    }
+
+    public boolean isDestroyed() {
+        return !this.alive;
     }
 
 }
